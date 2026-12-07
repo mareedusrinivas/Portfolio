@@ -1,126 +1,122 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import Reveal from './Reveal';
+import SectionHeading from './SectionHeading';
+import SocialLinks from './SocialLinks';
+import TiltCard from './TiltCard';
+import ScrollStage from './ScrollStage';
+
+const EMAIL = 'srinivasmareedu2005@gmail.com';
 
 const Contact = () => {
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        subject: '',
-        message: ''
-    });
+    const [copied, setCopied] = useState(false);
+    const timer = useRef(null);
 
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-        setFormData(prevState => ({
-            ...prevState,
-            [name]: value
-        }));
-    };
+    useEffect(() => () => clearTimeout(timer.current), []);
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        console.log('Form submitted:', formData);
-        alert('Thank you for your message! I will get back to you soon.');
-        setFormData({
-            name: '',
-            email: '',
-            subject: '',
-            message: ''
-        });
+    const copyEmail = async () => {
+        try {
+            await navigator.clipboard.writeText(EMAIL);
+            setCopied(true);
+            clearTimeout(timer.current);
+            timer.current = setTimeout(() => setCopied(false), 2500);
+        } catch {
+            setCopied(false);
+        }
     };
 
     return (
+        <section id="contact" className="relative border-t border-white/[0.06] py-24">
+            <ScrollStage direction="right">
+                <div className="container mx-auto max-w-4xl px-6">
+                    <Reveal>
+                        <SectionHeading
+                            align="center"
+                            eyebrow="04 — Contact"
+                            title="Let's build something together"
+                            description="Open to full stack engineering roles, product builds, and technical collaborations. Reach out directly below."
+                        />
+                    </Reveal>
 
+                    <div className="mt-12 grid gap-4 sm:grid-cols-2">
+                        <Reveal delay={150} variant="turn-left">
+                            <TiltCard
+                                max={5}
+                                className="group h-full overflow-hidden rounded-2xl border border-white/10 bg-[#080808] transition-colors duration-300 hover:border-[#ff4d1a]/45"
+                            >
+                                <div className="relative z-10 flex h-full items-center justify-between gap-3 p-5">
+                                    <a
+                                        href={`mailto:${EMAIL}`}
+                                        className="flex min-w-0 flex-1 items-center gap-4"
+                                    >
+                                        <span className="inline-flex h-11 w-11 flex-none items-center justify-center rounded-xl border border-[#ff4d1a]/30 bg-[#ff4d1a]/[0.08] text-[#ff6b3d] transition-transform duration-300 group-hover:scale-105 group-hover:bg-[#ff4d1a]/15">
+                                            <i className="fa-solid fa-envelope" aria-hidden="true"></i>
+                                        </span>
+                                        <span className="min-w-0">
+                                            <span className="block text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+                                                Email
+                                            </span>
+                                            <span className="block truncate text-sm font-medium text-zinc-200 transition-colors group-hover:text-[#ff6b3d]">
+                                                {EMAIL}
+                                            </span>
+                                        </span>
+                                    </a>
 
-        <section className="py-20 bg-slate-900" id="contact">
-            <div className="container mx-auto px-6">
-                <h2 className="text-3xl lg:text-4xl font-bold text-center mb-6 text-cyan-400 relative after:content-[''] after:absolute after:-bottom-4 after:left-1/2 after:-translate-x-1/2 after:w-20 after:h-1 after:bg-gradient-to-r after:from-cyan-400 after:to-blue-500">Get In Touch</h2>
-                <p className="text-center text-lg text-gray-300 max-w-2xl mx-auto mb-16">
-
-                </p>
-                <div className="flex flex-col lg:flex-row gap-12">
-                    <div className="flex-1">
-                        <h3 className="text-2xl font-bold mb-6 text-white">Let's Create Something Amazing Together</h3>
-                        <p className="text-lg text-gray-300 mb-8 leading-relaxed">
-                            Whether you have a question, want to discuss a project, or just want to say hello,
-                            feel free to reach out. I'm always open to new opportunities and collaborations.
-                        </p>
-                        <div className="space-y-6 mb-10">
-                            <div className="flex items-center gap-4 group">
-                                <div className="w-12 h-12 bg-cyan-500/20 border border-cyan-500/30 rounded-full flex items-center justify-center text-cyan-400 group-hover:bg-cyan-500 group-hover:text-white transition-colors duration-300">
-                                    <i className="fas fa-envelope text-xl"></i>
+                                    <button
+                                        type="button"
+                                        onClick={copyEmail}
+                                        aria-label={copied ? 'Email copied' : 'Copy email address'}
+                                        title={copied ? 'Copied' : 'Copy email'}
+                                        className="inline-flex h-9 w-9 flex-none items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-xs text-zinc-400 transition-all duration-200 hover:border-[#ff4d1a]/55 hover:bg-[#ff4d1a]/10 hover:text-[#ff6b3d]"
+                                    >
+                                        <i
+                                            className={`fa-${copied ? 'solid fa-check text-[#ff6b3d]' : 'regular fa-copy'}`}
+                                            aria-hidden="true"
+                                        ></i>
+                                    </button>
                                 </div>
-                                <span className="text-lg text-gray-300">Srinivasmareedu2005@gmail.com</span>
-                            </div>
-                            <div className="flex items-center gap-4 group">
-                                <div className="w-12 h-12 bg-cyan-500/20 border border-cyan-500/30 rounded-full flex items-center justify-center text-cyan-400 group-hover:bg-cyan-500 group-hover:text-white transition-colors duration-300">
-                                    <i className="fas fa-map-marker-alt text-xl"></i>
+                            </TiltCard>
+                        </Reveal>
+
+                        <Reveal delay={300} variant="turn-right">
+                            <TiltCard
+                                max={5}
+                                className="group h-full overflow-hidden rounded-2xl border border-white/10 bg-[#080808] transition-colors duration-300 hover:border-[#ff4d1a]/45"
+                            >
+                                <div className="relative z-10 flex h-full items-center gap-4 p-5">
+                                    <span className="inline-flex h-11 w-11 flex-none items-center justify-center rounded-xl border border-[#ff4d1a]/30 bg-[#ff4d1a]/[0.08] text-[#ff6b3d] transition-transform duration-300 group-hover:scale-105 group-hover:bg-[#ff4d1a]/15">
+                                        <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                    </span>
+                                    <div>
+                                        <span className="block text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+                                            Location
+                                        </span>
+                                        <span className="text-sm font-medium text-zinc-200">
+                                            Hyderabad, India
+                                        </span>
+                                    </div>
                                 </div>
-                                <span className="text-lg text-gray-300">Hyderabad , India</span>
-                            </div>
+                            </TiltCard>
+                        </Reveal>
+                    </div>
+
+                    <Reveal delay={440}>
+                        <div className="mt-10 flex flex-col items-center">
+                            <p className="text-xs font-medium uppercase tracking-[0.22em] text-zinc-500">
+                                Connect
+                            </p>
+                            <SocialLinks className="mt-4 justify-center" />
+                            <p
+                                role="status"
+                                aria-live="polite"
+                                className="mt-3 min-h-[1.25rem] text-xs text-orange-300"
+                            >
+                                {copied ? 'Email address copied to clipboard.' : ''}
+                            </p>
                         </div>
-                        <div className="flex gap-4">
-                            <a href="https://github.com/SrinivasMareedu9392" className="w-12 h-12 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white flex items-center justify-center text-xl hover:from-cyan-600 hover:to-blue-600 hover:-translate-y-1 transition-all duration-300 shadow-lg shadow-cyan-500/50" target="_blank" rel="noopener noreferrer"><i className="fab fa-github"></i></a>
-                            <a href="https://www.instagram.com/srinu_20_04/" className="w-12 h-12 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white flex items-center justify-center text-xl hover:from-cyan-600 hover:to-blue-600 hover:-translate-y-1 transition-all duration-300 shadow-lg shadow-cyan-500/50" target="_blank" rel="noopener noreferrer"><i className="fab fa-instagram"></i></a>
-                            <a href="https://www.linkedin.com/in/mareedu-srinivas-8a80872a5/" className="w-12 h-12 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white flex items-center justify-center text-xl hover:from-cyan-600 hover:to-blue-600 hover:-translate-y-1 transition-all duration-300 shadow-lg shadow-cyan-500/50" target="_blank" rel="noopener noreferrer"><i className="fab fa-linkedin-in"></i></a>
-                        </div>
-                    </div >
-                    <form className="flex-1 bg-slate-800/50 backdrop-blur-sm border border-cyan-500/20 p-8 lg:p-10 rounded-2xl shadow-xl shadow-cyan-500/10" id="contactForm" onSubmit={handleSubmit}>
-                        <div className="mb-6">
-                            <label htmlFor="name" className="block text-gray-200 font-semibold mb-2">Name</label>
-                            <input
-                                type="text"
-                                id="name"
-                                name="name"
-                                className="w-full px-4 py-3 rounded-lg bg-slate-900/50 border border-cyan-500/30 text-white placeholder-gray-400 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 outline-none transition-all"
-                                placeholder="Your Name"
-                                required
-                                value={formData.name}
-                                onChange={handleChange}
-                            />
-                        </div>
-                        <div className="mb-6">
-                            <label htmlFor="email" className="block text-gray-200 font-semibold mb-2">Email</label>
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                className="w-full px-4 py-3 rounded-lg bg-slate-900/50 border border-cyan-500/30 text-white placeholder-gray-400 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 outline-none transition-all"
-                                placeholder="Your Email"
-                                required
-                                value={formData.email}
-                                onChange={handleChange}
-                            />
-                        </div>
-                        <div className="mb-6">
-                            <label htmlFor="subject" className="block text-gray-200 font-semibold mb-2">Subject</label>
-                            <input
-                                type="text"
-                                id="subject"
-                                name="subject"
-                                className="w-full px-4 py-3 rounded-lg bg-slate-900/50 border border-cyan-500/30 text-white placeholder-gray-400 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 outline-none transition-all"
-                                placeholder="Subject"
-                                required
-                                value={formData.subject}
-                                onChange={handleChange}
-                            />
-                        </div>
-                        <div className="mb-8">
-                            <label htmlFor="message" className="block text-gray-200 font-semibold mb-2">Message</label>
-                            <textarea
-                                id="message"
-                                name="message"
-                                className="w-full px-4 py-3 rounded-lg bg-slate-900/50 border border-cyan-500/30 text-white placeholder-gray-400 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 outline-none transition-all min-h-[150px] resize-y"
-                                placeholder="Your Message"
-                                required
-                                value={formData.message}
-                                onChange={handleChange}
-                            ></textarea>
-                        </div>
-                        <button type="submit" className="w-full py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-lg font-bold text-lg hover:from-cyan-600 hover:to-blue-600 transition-all shadow-lg shadow-cyan-500/50 hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-500/50">Send Message</button>
-                    </form>
-                </div >
-            </div >
-        </section >
+                    </Reveal>
+                </div>
+            </ScrollStage>
+        </section>
     );
 };
 
