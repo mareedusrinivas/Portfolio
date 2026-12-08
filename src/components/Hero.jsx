@@ -5,6 +5,8 @@ import TiltCard from './TiltCard';
 import SplitText from './SplitText';
 import ScrollStage from './ScrollStage';
 
+const RESUME_HREF = encodeURI('./Srinivas Resume (Original Backup).pdf');
+
 const quickLinks = [
     {
         label: 'Email Srinivas',
@@ -22,6 +24,13 @@ const quickLinks = [
         label: 'LinkedIn',
         href: 'https://www.linkedin.com/in/mareedu-srinivas-8a80872a5/',
         icon: 'fa-brands fa-linkedin-in',
+        external: true,
+    },
+    {
+        label: 'View Resume (PDF)',
+        text: 'Resume',
+        href: RESUME_HREF,
+        icon: 'fa-solid fa-file-lines',
         external: true,
     },
 ];
@@ -130,7 +139,7 @@ const Hero = () => {
                             </Reveal>
 
                             <Reveal delay={210}>
-                                <div className="mt-8 flex items-center justify-center gap-3.5 lg:justify-start">
+                                <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
                                     {quickLinks.map((item) => (
                                         <a
                                             key={item.label}
@@ -139,9 +148,17 @@ const Hero = () => {
                                             title={item.label}
                                             target={item.external ? '_blank' : undefined}
                                             rel={item.external ? 'noopener noreferrer' : undefined}
-                                            className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-black/85 text-lg text-zinc-200 shadow-lg shadow-black/70 transition-all duration-300 hover:-translate-y-1 hover:border-[#ff4d1a]/65 hover:bg-[#ff4d1a]/15 hover:text-[#ff6b3d] hover:shadow-[0_10px_24px_-6px_rgba(255,77,26,0.35)]"
+                                            className={`inline-flex h-12 items-center justify-center rounded-xl border border-white/10 bg-black/85 text-zinc-200 shadow-lg shadow-black/70 transition-all duration-300 hover:-translate-y-1 hover:border-[#ff4d1a]/65 hover:bg-[#ff4d1a]/15 hover:text-[#ff6b3d] hover:shadow-[0_10px_24px_-6px_rgba(255,77,26,0.35)] ${
+                                                item.text
+                                                    ? 'gap-2.5 px-4 text-sm font-semibold'
+                                                    : 'w-12 text-lg'
+                                            }`}
                                         >
-                                            <i className={item.icon} aria-hidden="true"></i>
+                                            <i
+                                                className={`${item.icon}${item.text ? ' text-base' : ''}`}
+                                                aria-hidden="true"
+                                            ></i>
+                                            {item.text && <span>{item.text}</span>}
                                         </a>
                                     ))}
                                 </div>
